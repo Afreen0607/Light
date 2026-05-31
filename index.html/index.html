@@ -1,66 +1,73 @@
 <html>
-    <head>
-        <title>Calculator</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
-
-    <body>
-        <div id="main">
-            <h1 id="result"></h1>
-            <div id="buttons">
-                <button onclick="handleClick(7)">7</button>
-                <button onclick="handleClick(8)">8</button>
-                <button onclick="handleClick(9)">9</button>
-                <button onclick="handleClick('+')">+</button>
-
-                <br>
-                <button onclick="handleClick(4)">4</button>
-                <button onclick="handleClick(5)">5</button>
-                <button onclick="handleClick(6)">6</button>
-                <button onclick="handleClick('-')">-</button>   
-                
-                <br>
-                <button onclick="handleClick(1)">1</button>
-                <button onclick="handleClick(2)">2</button>
-                <button onclick="handleClick(3)">3</button>
-                <button onclick="handleClick('*')">*</button>
-
-                <br>
-                <button class="wid" onclick="handleClick('0')">0</button>  
-                <button onclick="handleClick('.')">.</button>  
-                <button onclick="handleClick('/')">/</button>  
-
-                <br>
-                <button class="wid" onclick="handleClick('=')">=</button>  
-                <button onclick="handleClick('⇦')">⇦</button>  
-                <button onclick="handleClick('ac')">AC</button>  
-            </div>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+        body{
+            background-color: pink;
+            height: 100vh;
+            width: 100vw;
+            display: grid;
+            place-content: center;
+        }
+        #main {
+            background-color: white;
+            width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+        #input {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 10px; 
+        }
+        #input * {
+            padding: 8px;
+            font-size: 18px;
+        }
+        button{
+            background-color: green;
+            color: white;
+            border: 2px dashed white;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+    <img src="qr.png" width="250" height="100" id="photo">
+    
+    <div id="qrcode"></div>
+        <div id="input">
+            <input id="upi" type="text" placeholder="UPI Id">
+            <input id="amount" type="number" placeholder="Amount">
+            <button id="button" onclick="generate()">Pay Now</button>
+            <h6> Scan QR code using any UPI app</h6>
         </div>
+        <div id="qrcode">
+        </div>
+    </div>
+</div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        const upi = document.getElementById("upi");
+        const amount = document.getElementById("amount");
+        let qrcode = document.getElementById("qrcode");
 
-        <script>
-            result = document.getElementById('result');
-            function handleClick (data) {
-                if(data == 'ac'){
-                    result.innerHTML = "";
-                }
-                else if (data == '⇦'){
-                    result.innerHTML = result.innerHTML.slice(0, -1);
-                }
-                else if (data == '='){
-                    if(result.innerHTML != ""){
-                        result.innerHTML = eval(result.innerHTML);
-                    }
-                }
-                else if(data == '-' || data == '+' || data == '*'|| data == '/'|| data == '.'){
-                    let lastChar = result.innerHTML.at(-1);
-                    if(lastChar != '-' || lastChar != '+' || lastChar != '*'|| lastChar != '/'|| lastChar != '.'){
-                        result.innerHTML += data;
-                    }
-                }
-                else{
-                    result.innerHTML += data;
-                }
-            }
-        </script>
-    </body>
+        function generate () {
+            qrcode.innerHTML = "";
+            qrcode.style.margin = "20px auto";
+            let data = `upi://pay?pa=${upi.value}&am=${amount.value}`;
+            new QRCode(qrcode, { text: data, width: 200, height: 200 });
+        }
+    </script>
+</body>
 </html>
