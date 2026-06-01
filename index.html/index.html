@@ -1,73 +1,70 @@
-<html>
+<html lang="en">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css">
-    <style>
-        *{
-            padding: 0px;
-            margin: 0px;
-            box-sizing: border-box;
-        }
-        body{
-            background-color: pink;
-            height: 100vh;
-            width: 100vw;
-            display: grid;
-            place-content: center;
-        }
-        #main {
-            background-color: white;
-            width: 300px;
-            padding: 20px;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-        }
-        #input {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            gap: 10px; 
-        }
-        #input * {
-            padding: 8px;
-            font-size: 18px;
-        }
-        button{
-            background-color: green;
-            color: white;
-            border: 2px dashed white;
-        }
-    </style>
-</head>
-<body>
-    <div id="main">
-    <img src="qr.png" width="250" height="100" id="photo">
-    
-    <div id="qrcode"></div>
-        <div id="input">
-            <input id="upi" type="text" placeholder="UPI Id">
-            <input id="amount" type="number" placeholder="Amount">
-            <button id="button" onclick="generate()">Pay Now</button>
-            <h6> Scan QR code using any UPI app</h6>
-        </div>
-        <div id="qrcode">
-        </div>
-    </div>
-</div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-    <script>
-        const upi = document.getElementById("upi");
-        const amount = document.getElementById("amount");
-        let qrcode = document.getElementById("qrcode");
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bulb</title>
 
-        function generate () {
-            qrcode.innerHTML = "";
-            qrcode.style.margin = "20px auto";
-            let data = `upi://pay?pa=${upi.value}&am=${amount.value}`;
-            new QRCode(qrcode, { text: data, width: 200, height: 200 });
-        }
-    </script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #111;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 12px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 18px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <img id="bulb" src="off.png" alt="Bulb">
+
+    <br>
+
+    <button id="btn" onclick="changeBulb()">
+      Turn On
+    </button>
+  </div>
+
+  <script>
+    let isOn = false;
+
+    function changeBulb() {
+      let bulb = document.getElementById("bulb");
+      let btn = document.getElementById("btn");
+
+      if (isOn) {
+        bulb.src = "off.png";
+        btn.innerText = "Turn On";
+        isOn = false;
+      } else {
+        bulb.src = "on.png";
+        btn.innerText = "Turn Off";
+        isOn = true;
+      }
+    }
+  </script>
+
 </body>
 </html>
